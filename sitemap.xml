@@ -4,7 +4,7 @@ permalink: /sitemap.xml
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{% assign skip_slugs = "404.html,explore-careers.html,careers.html,robots.txt,sitemap.xml" | split: "," %}
+{% assign skip_slugs = "404.html,explore-careers.html,robots.txt,sitemap.xml" | split: "," %}
 {% for p in site.pages %}
   {% assign basename = p.path | split: "/" | last %}
   {% unless p.redirect_to or skip_slugs contains basename %}

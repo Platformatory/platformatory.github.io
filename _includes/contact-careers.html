@@ -1,7 +1,16 @@
 <section id="contact" class="contact-careers">
   <div class="cc-left">
     <div class="cc-left-inner">
-      <div class="cc-block" id="careers">
+      <div class="cc-hiring" id="careers">
+        <span class="cc-hiring-label">We're hiring</span>
+        <ul>
+          {% assign jobs = site.jobs | sort: "weight" %}{% for job in jobs %}
+          <li><a href="{{ job.url }}">{{ job.title }} &middot; {{ job.location }}</a></li>
+          {% endfor %}
+        </ul>
+        <a class="cc-hiring-all" href="/careers/">See all open roles &rarr;</a>
+      </div>
+      <div class="cc-block">
         <a class="cc-pill" href="mailto:hello@platformatory.io?subject=Project%20enquiry">hello@platformatory.io</a>
         <div class="cc-form">
           <div class="hs-form-html" data-region="na3" data-form-id="bfc70253-4a0d-4635-b515-5f1215776cf7" data-portal-id="343897827"></div>

@@ -1,0 +1,10 @@
+{% assign reading_key = include.for | default: page.slug | default: '*' %}
+<section class="off-section off-reading" id="reading" data-reading-for="{{ reading_key }}" data-reading-limit="{{ include.limit | default: 6 }}" hidden>
+  <div class="off-inner off-inner--wide">
+    <p class="off-section-kicker">Explore</p>
+    <h2 class="off-reading-title">Further reading from the Write Ahead Log</h2>
+    <div class="off-reading-grid" data-reading-list></div>
+    <p class="off-reading-all"><a href="/blog/">All posts on the Write Ahead Log &rarr;</a></p>
+  </div>
+</section>
+<script src="{{ '/assets/js/featured-reading.js' | relative_url }}" defer></script>
