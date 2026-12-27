@@ -97,6 +97,14 @@ bodyClass: v2-page-layout
           </div>
         </div>
         {% endif %}
+        {% if section.cta_link and section.cta_link contains '/' %}{% unless section.cta_link contains 'http' %}
+        {% assign reading_key = section.cta_link | remove: '/' %}
+        <div class="section-references" data-reading-for="{{ reading_key }}" data-reading-limit="3" data-reading-compact data-reading-link-class="" hidden>
+          <span class="section-references-title">From the Write Ahead Log</span>
+          <div class="section-references-list" data-reading-list></div>
+        </div>
+        {% assign needs_reading_js = true %}
+        {% endunless %}{% endif %}
         {% endif %}
         {%if section.section.image %}
         <img src="/{{section.section.image}}"/ loading="lazy">
@@ -118,3 +126,4 @@ bodyClass: v2-page-layout
 {% endfor %}
 {% endif %}
 </div>
+{% if needs_reading_js %}<script src="{{ '/assets/js/featured-reading.js' | relative_url }}" defer></script>{% endif %}
