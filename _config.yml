@@ -42,8 +42,9 @@ collections:
     output: false
   solutions:
     output: false
-  openings:
-    output: false
+  jobs:
+    output: true
+    permalink: /careers/:name/
   engineering:
     output: false
   field-engineering:
@@ -78,6 +79,11 @@ plugins:
 defaults:
   - scope:
       path: ""
+      type: jobs
+    values:
+      layout: job
+  - scope:
+      path: ""
       type: principles
     values:
       layout: principle
@@ -86,3 +92,9 @@ defaults:
       type: offerings
     values:
       layout: offering
+
+# Default application form for job postings (a job's own apply_url overrides it)
+careers_apply_url: "https://docs.google.com/forms/d/e/1FAIpQLScUz-ulzJoO6KbdtevGb5nr2JJI3uvaFQD2dcrV-oQPkMT4Hw/viewform"
+# Entry ID of the form's "Role" question (e.g. "123456789" from entry.123456789 in a pre-filled link).
+# When set, each job's Apply link pre-fills that question with the job title.
+careers_role_entry: ""

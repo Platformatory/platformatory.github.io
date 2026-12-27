@@ -1,0 +1,84 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-5CR3MF9");
+    </script>
+    <title>
+      {% if page.title %}{{ page.title }} {% endif %}| {{ site.title | escape }}
+    </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="{{ '/images/logo/favicon.png' | relative_url }}"
+    />
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Titillium+Web:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="{{ '/assets/css/style.css' | relative_url }}" rel="stylesheet" />
+    {% include seo.html %}
+  </head>
+
+  <body class="case-studies-page jobs-page">
+    {% include main-menu-mobile.html %}
+    {% include header.html headerClass='header-extra' %}
+
+    <main class="case-studies jobs">
+      {% if page.collection == "jobs" %}
+      {% capture apply %}{% if page.apply_url and page.apply_url != "" %}{{ page.apply_url }}{% elsif site.careers_apply_url %}{{ site.careers_apply_url }}{% if site.careers_role_entry and site.careers_role_entry != "" %}?usp=pp_url&amp;entry.{{ site.careers_role_entry }}={{ page.title | append: " (" | append: page.location | append: ")" | url_encode }}{% endif %}{% else %}mailto:hello@platformatory.io?subject={{ page.title | url_encode }}{% endif %}{% endcapture %}
+      <article class="case-study job">
+        <header class="case-study-header">
+          <div class="case-study-inner">
+            <p class="case-study-kicker">
+              <a href="/careers/">Careers</a><span aria-hidden="true"> / </span><span>{{ page.team }}</span>
+            </p>
+            <h1>{{ page.title }}</h1>
+            <ul class="case-study-tags">
+              <li>{{ page.location }}</li>
+              <li>{{ page.type }}</li>
+            </ul>
+            {% if page.summary %}<p class="case-study-summary">{{ page.summary }}</p>{% endif %}
+            <p><a class="job-apply" href="{{ apply }}" target="_blank" rel="noopener">Apply for this role</a></p>
+          </div>
+        </header>
+        <div class="case-study-body">
+          <div class="case-study-inner">
+            <ol class="case-study-lemmas">
+              <li><h2>The role</h2><div class="case-study-lemma-body">{{ page.about | markdownify }}</div></li>
+              {% if page.responsibilities %}<li><h2>What you'll do</h2><div class="case-study-lemma-body"><ul>{% for r in page.responsibilities %}<li>{{ r }}</li>{% endfor %}</ul></div></li>{% endif %}
+              {% if page.requirements %}<li><h2>What we look for</h2><div class="case-study-lemma-body"><ul>{% for r in page.requirements %}<li>{{ r }}</li>{% endfor %}</ul></div></li>{% endif %}
+              <li><h2>Apply</h2><div class="case-study-lemma-body">
+                <p>Applications go through a short Google Form for this role. You may be asked to sign in with a Google account.</p>
+                <p><a class="job-apply" href="{{ apply }}" target="_blank" rel="noopener">Apply for this role</a></p>
+              </div></li>
+            </ol>
+            {{ content }}
+            <p class="case-study-back"><a href="/careers/">All open roles</a></p>
+          </div>
+        </div>
+      </article>
+      {% else %}
+      {{ content }}
+      {% endif %}
+    </main>
+
+    {% include footer.html %}
+    <script type="text/javascript" src="{{ '/assets/js/scripts.js' | relative_url }}"></script>
+  </body>
+</html>

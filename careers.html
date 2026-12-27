@@ -1,21 +1,26 @@
 ---
+layout: job
 title: "Careers"
-layout: null
 permalink: /careers/
 description: "We're looking for engineers ready to immerse themselves in business problems and go technically deep. Join Platformatory."
 ---
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Careers | {{ site.title | escape }}</title>
-    <meta http-equiv="refresh" content="0;url={{ '/company/#careers' | relative_url }}" />
-    <link rel="canonical" href="{{ '/company/#careers' | absolute_url }}" />
-    <script>
-      location.replace("{{ '/company/#careers' | relative_url }}");
-    </script>
-  </head>
-  <body>
-    <p><a href="{{ '/company/#careers' | relative_url }}">Continue to careers</a></p>
-  </body>
-</html>
+{% assign jobs = site.jobs | sort: "weight" %}
+<section class="case-studies-index">
+  <div class="case-study-inner case-study-inner--wide">
+    <p class="case-study-kicker">Careers</p>
+    <h1 class="case-studies-index-title">Open roles</h1>
+    <p class="jobs-intro">We hire practitioners who want to immerse themselves in real business problems and go technically deep. Everyone codes, everyone coaches. Read about our <a href="/company/#culture">culture</a>, then pick a role below.</p>
+    <div class="case-studies-grid">
+      {% for job in jobs %}
+      <a class="case-study-card" href="{{ job.url }}">
+        <span class="case-study-card-industry">{{ job.team }}</span>
+        <h2>{{ job.title }}</h2>
+        <p>{{ job.summary }}</p>
+        <ul class="case-study-card-tags"><li>{{ job.location }}</li><li>{{ job.type }}</li></ul>
+        <span class="case-study-card-more">View role</span>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="jobs-intro">Don't see a fit? Write to <a href="mailto:hello@platformatory.io?subject=Careers">hello@platformatory.io</a>.</p>
+  </div>
+</section>

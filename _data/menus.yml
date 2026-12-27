@@ -17,6 +17,9 @@ main:
   - name: "Company"
     url: "/company/"
     weight: 5
+  - name: "Careers"
+    url: "/careers/"
+    weight: 5.5
   - name: "Data+AI Academy"
     url: "https://www.dataplusai.academy"
     external: true
